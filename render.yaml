@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sinqira
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production node dist/index.cjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        scope: build
+      - key: OPENAI_API_KEY
+        scope: build
